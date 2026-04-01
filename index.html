@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🐟 VERY VERY SERIOUS WEBSITE 🐟</title>
+
+<style>
+body {
+    background: linear-gradient(60deg, red, yellow, lime, cyan, blue, magenta);
+    font-family: "Comic Sans MS", cursive;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 60px;
+    animation: spin 3s infinite linear;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+button {
+    padding: 15px;
+    margin: 10px;
+    font-size: 18px;
+    background: orange;
+    border: 4px dotted purple;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.4) rotate(-10deg);
+}
+
+#runaway {
+    position: absolute;
+}
+
+#grapefruit {
+    display: none;
+    margin-top: 20px;
+    background: white;
+    padding: 10px;
+    border: 3px dashed red;
+}
+
+/* mini game */
+#game {
+    margin-top: 20px;
+    height: 200px;
+    border: 5px dashed black;
+    position: relative;
+    overflow: hidden;
+    background: pink;
+}
+
+#cat {
+    position: absolute;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* chaos emojis */
+.chaos {
+    position: fixed;
+    font-size: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🐟 WELCum To KAWAWawaWAWawa 🐟</h1>
+
+<p>This website has absolutely no purpose.</p>
+
+<button onclick="explode()">DO NOT CLICK</button>
+<button onclick="pamplemousse()">PAMPLEMOUSSE BUTTON</button>
+<button onclick="flip()">FLIP REALITY</button>
+<button onclick="duplicate()">MULTIPLY BUTTONS</button>
+<button onclick="changeBg()">RANDOM BACKGROUND</button>
+
+<button id="runaway" onmouseover="runAway()"> u wont catch me nipah </button>
+
+<br><br>
+
+<button onclick="toggleGrapefruit()">Reveal Secret Knowledge</button>
+
+<div id="grapefruit">
+    <h3>🍊 GRAPEFRUIT DEFINITION 🍊</h3>
+    <p>A grapefruit is a large citrus fruit known for its slightly bitter taste. 
+    It is definitely more serious than this website.</p>
+</div>
+
+<!-- VERY IMPORTANT BUTTON -->
+<br><br>
+<button onclick="goToImage()">🚨 KAWA FEET ARTWORK 🚨</button>
+
+<!-- MINI GAME -->
+<div id="game">
+    <div id="cat" onclick="catchCat()">🐱</div>
+</div>
+<p id="score">Score: 0 (this game is broken)</p>
+
+<script>
+let score = 0;
+
+// explosion
+function explode() {
+    document.body.innerHTML = "<h1>💥 u brok it oll ima cry nuuuh 💥</h1>";
+}
+
+// pamplemousse spam
+function pamplemousse() {
+    alert("PAMPLEMOUSSE PAMPLEMOUSSE PAMPLEMOUSSE");
+}
+
+// flip screen
+function flip() {
+    document.body.style.transform = "rotate(180deg)";
+}
+
+// duplicate buttons endlessly
+function duplicate() {
+    let btn = document.createElement("button");
+    btn.innerText = "MORE BUTTONS";
+    btn.onclick = duplicate;
+    document.body.appendChild(btn);
+}
+
+// random background
+function changeBg() {
+    document.body.style.background = 
+        "rgb(" + Math.random()*255 + "," + Math.random()*255 + "," + Math.random()*255 + ")";
+}
+
+// runaway button
+function runAway() {
+    let btn = document.getElementById("runaway");
+    btn.style.left = Math.random() * 90 + "vw";
+    btn.style.top = Math.random() * 90 + "vh";
+}
+
+// grapefruit toggle
+function toggleGrapefruit() {
+    let div = document.getElementById("grapefruit");
+    div.style.display = div.style.display === "none" ? "block" : "none";
+}
+
+// VERY IMPORTANT redirect (KaWuwuarFeEt.png)
+function goToImage() {
+    window.location.href = "KaWuwuarFeEt.png";
+}
+
+// MINI GAME (broken on purpose)
+function moveCat() {
+    let cat = document.getElementById("cat");
+    cat.style.left = Math.random() * 90 + "%";
+    cat.style.top = Math.random() * 80 + "%";
+}
+
+// cat teleports constantly (annoying)
+setInterval(moveCat, 500);
+
+// clicking cat (but score barely works lol)
+function catchCat() {
+    score++;
+    document.getElementById("score").innerText = "Score: " + score + " (still broken)";
+}
+
+// chaos rain
+setInterval(() => {
+    let el = document.createElement("div");
+    el.className = "chaos";
+    el.innerHTML = ["🐟","🍕","👽","🦄","💩","🔥","🐱"][Math.floor(Math.random()*7)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.top = "-50px";
+    document.body.appendChild(el);
+
+    let fall = setInterval(() => {
+        el.style.top = (el.offsetTop + 5) + "px";
+        if (el.offsetTop > window.innerHeight) {
+            el.remove();
+            clearInterval(fall);
+        }
+    }, 30);
+}, 200);
+
+// random popups
+setInterval(() => {
+    if (Math.random() < 0.2) {
+        alert("WARNING 67 VIRUS DOWNLOADING... unless you go watch every Kawa content");
+    }
+}, 5000);
+
+// cursor chaos
+document.addEventListener("mousemove", () => {
+    document.body.style.cursor = ["crosshair","pointer","wait","help"][Math.floor(Math.random()*4)];
+});
+
+// random page shake
+setInterval(() => {
+    if (Math.random() < 0.3) {
+        document.body.style.transform = "translate(" + (Math.random()*10-5) + "px," + (Math.random()*10-5) + "px)";
+    }
+}, 100);
+</script>
+
+</body>
+</html>
